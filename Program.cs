@@ -17,9 +17,7 @@ builder.Services.AddFluentValidationAutoValidation(); //Enables automatic valida
 
 builder.Services.AddControllers(); //Starts alla controllers in the project
 
-builder.Services.AddScoped<TournamentsService>(); //Registers service for dependyinjection
-
-builder.Services.AddScoped<GamesService>(); //Registers service for dependyinjection
+builder.Services.AddScoped<ItemService>(); //Registers service for dependyinjection
 
 builder.Services.AddEndpointsApiExplorer(); //Not app.MapOpenApi, had issues check "documentation.txt" @ *1 for more information
 builder.Services.AddSwaggerGen();          //^^
