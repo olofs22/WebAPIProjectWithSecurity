@@ -4,7 +4,7 @@ namespace WebAPIProjectWithSecurity.Data
 {
     public class AppDbContext : DbContext
     {
-        public DbSet<Item> Items { get; set; } //DbSet for Tournament model
+        public DbSet<Item> Items { get; set; } //DbSet for Item model
         public AppDbContext(DbContextOptions<AppDbContext> options) //constructor for dependency injection
             : base(options)
         {

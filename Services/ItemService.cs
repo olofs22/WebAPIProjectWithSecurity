@@ -70,6 +70,16 @@ namespace WebAPIProjectWithSecurity.Services
 
             return await GetById(item.Id);
         }
+        public async Task<bool> Delete(int id)
+        {
+            var item = await _context.Items.FindAsync(id);
+            if (item == null)
+                return false;
+
+            _context.Items.Remove(item);
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
     
 }

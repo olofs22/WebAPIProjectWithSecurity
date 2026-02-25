@@ -41,7 +41,14 @@ namespace WebAPIProjectWithSecurity.Controllers
             if (updatedItem == null) return NotFound();
 
             return Ok(updatedItem);
-        } 
+        }
+        [HttpDelete ("{id:int}")]
+        public async Task<ActionResult> Delete(int id)
+        {
+            if (!await _itemService.Delete(id))
+                return NotFound();
+            return NoContent();
+        }
 
     }
 }

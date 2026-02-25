@@ -22,7 +22,7 @@ namespace WebAPIProjectWithSecurity.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("WebAPIProjectWithSecurity.Models.Game", b =>
+            modelBuilder.Entity("WebAPIProjectWithSecurity.Models.Item", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -30,64 +30,16 @@ namespace WebAPIProjectWithSecurity.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<DateTime>("Time")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Title")
+                    b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("TournamentId")
-                        .HasColumnType("int");
+                    b.Property<DateTime>("WhenAdded")
+                        .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("TournamentId");
-
-                    b.ToTable("games");
-                });
-
-            modelBuilder.Entity("WebAPIProjectWithSecurity.Models.Tournament", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("MaxPlayers")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Title")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("tournaments");
-                });
-
-            modelBuilder.Entity("WebAPIProjectWithSecurity.Models.Game", b =>
-                {
-                    b.HasOne("WebAPIProjectWithSecurity.Models.Tournament", "Tournament")
-                        .WithMany("Games")
-                        .HasForeignKey("TournamentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Tournament");
-                });
-
-            modelBuilder.Entity("WebAPIProjectWithSecurity.Models.Tournament", b =>
-                {
-                    b.Navigation("Games");
+                    b.ToTable("Items");
                 });
 #pragma warning restore 612, 618
         }
