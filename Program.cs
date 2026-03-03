@@ -55,6 +55,7 @@ builder.Services.AddRateLimiter(options =>
         opt.QueueLimit = 0;
     });
 });
+
 builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<IAuthService, AuthService>();
@@ -69,6 +70,8 @@ var app = builder.Build();
 
 app.UseHsts();
 
+app.UseRateLimiter();
+
 app.UseHttpsRedirection();
 
 app.UseSwagger();
@@ -79,6 +82,6 @@ app.UseAuthentication();
 
 app.UseAuthorization();
 
-app.MapControllers();
+app.MapControllers().RequireRateLimiting("fixed");
 
 app.Run();
