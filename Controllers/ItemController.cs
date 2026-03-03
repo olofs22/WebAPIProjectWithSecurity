@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using WebAPIProjectWithSecurity.Services;
 using WebAPIProjectWithSecurity.Models;
 using WebAPIProjectWithSecurity.DTO;
 
 namespace WebAPIProjectWithSecurity.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class ItemController : ControllerBase

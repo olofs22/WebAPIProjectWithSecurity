@@ -1,6 +1,10 @@
 using FluentValidation;
-using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using SharpGrip.FluentValidation.AutoValidation.Mvc.Extensions;
+using System.Text;
 using WebAPIProjectWithSecurity.Data;
 using WebAPIProjectWithSecurity.Services;
 
@@ -19,9 +23,41 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         options.ExcludedHosts.Add("localhost");
     });
 
+var jwtKey = builder.Configuration["Jwt:Key"];
+
 builder.Services.AddValidatorsFromAssemblyContaining<CreateItemRequestValidator>(); //Registers all validators in assembly or "file"
 
 builder.Services.AddFluentValidationAutoValidation(); //Enables automatic validation for incoming requests
+
+var jwtSettings = builder.Configuration.GetSection("Jwt");
+
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidateAudience = true,
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            ValidIssuer = jwtSettings["Issuer"],
+            ValidAudience = jwtSettings["Audience"],
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
+        };
+    });
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = 429;
+    options.AddFixedWindowLimiter("fixed", opt =>
+    {
+        opt.PermitLimit = 10;
+        opt.Window = TimeSpan.FromSeconds(10);
+        opt.QueueLimit = 0;
+    });
+});
+builder.Services.AddAuthorization();
+
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.AddScoped<ItemService>(); //Registers service for dependyinjection
 
@@ -31,10 +67,6 @@ builder.Services.AddSwaggerGen();          //^^
 
 var app = builder.Build();
 
-/*if (app.Environment.IsDevelopment())
-    {
-        
-    }*/
 app.UseHsts();
 
 app.UseHttpsRedirection();
@@ -42,6 +74,8 @@ app.UseHttpsRedirection();
 app.UseSwagger();
 
 app.UseSwaggerUI();
+
+app.UseAuthentication();
 
 app.UseAuthorization();
 
