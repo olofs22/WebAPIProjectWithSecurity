@@ -3,6 +3,13 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/master/VisualStudio.gitignore
 
+# Secrets
+*.pfx
+*.key
+appsettings.Development.json
+
+
+
 # User-specific files
 *.rsuser
 *.suo
